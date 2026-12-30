@@ -1,0 +1,29 @@
+# Mac Hands settings
+# Change a value, save, then press Control+Option+H twice (off, then on).
+
+# How far the cursor travels for the same hand movement.
+# Higher = less hand movement needed. 1.0 to 4.0
+speed = 1.8
+
+# How steady the cursor is. Higher = steadier but slower to follow. 0.0 to 1.0
+smoothing = 0.5
+
+# How close thumb and finger must get to count as a pinch.
+# Higher = easier to click, but more accidental clicks. 0.10 to 0.60
+pinch_distance = 0.28
+
+# How sure it must be that it sees a hand. Lower this in dim light. 0.1 to 0.9
+hand_confidence = 0.5
+
+# How far a page scrolls for the same hand movement. 0.2 to 5.0
+scroll_speed = 1.0
+
+# Everything beyond moving, clicking and dragging: right-click, scroll, swipes,
+# volume, zoom and fist. false = simple mode.
+extra_gestures = true
+
+# The glowing hand and ring drawn on screen. It is a drawing, not camera video.
+show_hand = true
+
+# Say "Hands online" and "Hands offline".
+speak = true

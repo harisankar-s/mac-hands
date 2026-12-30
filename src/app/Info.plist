@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>local.machands.app</string>
+	<key>CFBundleName</key>
+	<string>Mac Hands</string>
+	<key>CFBundleDisplayName</key>
+	<string>Mac Hands</string>
+	<key>CFBundleExecutable</key>
+	<string>MacHands</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Mac Hands finds your hand in the camera picture to move the mouse. Pictures stay on this Mac and are never saved.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Mac Hands reads its own settings and hand model from the folder you put it in.</string>
+</dict>
+</plist>

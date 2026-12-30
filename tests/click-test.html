@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Mac Hands gesture test</title>
+<style>
+body{margin:0;font:17px -apple-system,sans-serif;background:#0d1117;color:#e8eef4;user-select:none;min-height:300vh}
+main{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none}
+#n{font-size:170px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+p{margin:8px 0 0;color:#9fb0c0}#t{max-width:900px;min-height:3em;font-size:13px;font-variant-numeric:tabular-nums}
+ul{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:860px}
+li{border:1px solid #34414e;border-radius:99px;padding:8px 16px;color:#9fb0c0}
+li.on{background:#4ce0ff;border-color:#4ce0ff;color:#06222b;font-weight:600}
+#box{position:fixed;left:120px;top:90px;width:240px;height:150px;font-size:22px;border-radius:14px;background:#ffc247;color:#332200;display:grid;place-content:center;font-weight:600;z-index:2;cursor:grab}
+i{position:fixed;width:16px;height:16px;margin:-8px;border-radius:50%;background:#ff5a4f;opacity:.7;pointer-events:none}
+.lines{position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 119px,#1c2733 119px 120px);z-index:-1}
+</style>
+<div class="lines"></div><div id="box">Drag me</div>
+<main><div id="n">0</div><p>Clicks received. Press R on the keyboard to start again.</p><p id="t"></p><p id="d">&nbsp;</p>
+<ul><li id="click">1. Click: pinch thumb + index</li><li id="double">2. Double-click: two quick pinches</li><li id="drag">3. Drag the yellow box: hold the pinch</li><li id="right">4. Right-click: pinch thumb + middle</li><li id="scroll">5. Scroll: two fingers up, thumb tucked in, move</li><li id="zoom">6. Zoom: pinch with both hands, pull apart</li></ul>
+<p>7. Volume: little finger up, move. &nbsp; 8. Switch apps: three fingers up, hold still, then move left or right; open your hand to pick. These show on the Mac itself, not here.</p></main>
+<script>
+const $=id=>document.getElementById(id),hit=id=>$(id).classList.add("on"),box=$("box");
+const now=()=>{const d=new Date();return d.toTimeString().slice(0,8)+"."+Math.floor(d.getMilliseconds()/100)};
+let n=0,grab=null,moved=0,ratio=devicePixelRatio,from=null;
+addEventListener("mousedown",e=>{
+  if(e.button)return;
+  $("n").textContent=++n;$("t").textContent+=(n>1?" · ":"Clicks at ")+now();hit("click");
+  const d=document.createElement("i");d.style.left=e.clientX+"px";d.style.top=e.clientY+"px";document.body.append(d);
+  from=[e.clientX,e.clientY];$("d").textContent="\u00a0";
+  if(e.target===box){grab=[e.clientX-box.offsetLeft,e.clientY-box.offsetTop];moved=0}
+});
+addEventListener("mousemove",e=>{
+  if(from&&!grab&&Math.hypot(e.clientX-from[0],e.clientY-from[1])>30)$("d").textContent="That was a drag, but it started outside the yellow box.";
+  if(!grab)return;box.style.left=e.clientX-grab[0]+"px";box.style.top=e.clientY-grab[1]+"px";if(++moved>4)hit("drag")});
+addEventListener("mouseup",()=>{if(grab&&moved>4)$("d").textContent="Dragged and dropped.";grab=from=null});
+addEventListener("dblclick",()=>hit("double"));
+addEventListener("contextmenu",e=>{e.preventDefault();hit("right")});
+addEventListener("scroll",()=>hit("scroll"));
+addEventListener("resize",()=>{if(devicePixelRatio!==ratio){ratio=devicePixelRatio;hit("zoom")}});
+addEventListener("keydown",e=>{if(e.key.toLowerCase()==="r"&&!e.metaKey&&!e.ctrlKey){n=0;$("n").textContent=0;$("t").textContent="";document.querySelectorAll("i").forEach(d=>d.remove());document.querySelectorAll("li").forEach(l=>l.classList.remove("on"))}});
+</script></html>

@@ -1,0 +1,11 @@
+# Made on your Mac by "Start Mac Hands.command"
+.venv/
+models/
+Mac Hands.app/
+mac-hands.log
+
+# Reel drafts, not part of the app
+content/
+
+__pycache__/
+.DS_Store
