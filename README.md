@@ -67,3 +67,7 @@ If you change anything in `src/app/`, the app is rebuilt and macOS asks for its 
 - [MediaPipe](https://github.com/google-ai-edge/mediapipe) by Google finds the hand.
 - The one-second double-click timing comes from [touchless-mac](https://github.com/qualixar/touchless-mac).
 - Written with [Claude Code](https://claude.com/claude-code).
+
+## Licence
+
+[MIT](LICENSE). MediaPipe and Google's hand model are downloaded separately and have their own licences.
